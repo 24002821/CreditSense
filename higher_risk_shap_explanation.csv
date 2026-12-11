@@ -1,0 +1,11 @@
+Feature,SHAP Value,Absolute SHAP Value,Direction
+num__monthly_disposable_income,1.7390039967128823,1.7390039967128823,Increases default risk
+num__loan_term_months,0.7827512494955708,0.7827512494955708,Increases default risk
+num__debt_to_income_ratio,0.572123155337769,0.572123155337769,Increases default risk
+num__num_late_payments_24m,-0.1890006803059323,0.1890006803059323,Decreases default risk
+num__loan_to_income_ratio,-0.1769326577835193,0.1769326577835193,Decreases default risk
+num__months_in_current_job,-0.1439228401516362,0.1439228401516362,Decreases default risk
+num__existing_debt_gbp,0.14245929714362066,0.14245929714362066,Increases default risk
+cat__credit_history_Past delays,-0.06493452363791127,0.06493452363791127,Decreases default risk
+num__age_years,-0.04075481824835624,0.04075481824835624,Decreases default risk
+num__num_existing_credit_lines,-0.037035069630107206,0.037035069630107206,Decreases default risk

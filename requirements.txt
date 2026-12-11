@@ -1,0 +1,22 @@
+
+# Python version 3.12.10
+
+# Data handling and numerical calculations
+pandas == 3.1.2 # Data loading, preparation and manipulation
+numpy == 2.5.5  # Numerical calculations and array manipulation
+scipy == 1.18.1 # Scientific and statistical calculations
+
+# Machine learning and model persistence
+scikit-learn == 1.7.2  #P reprocessing, model training, cross-validation and evaluation
+joblib == 1.6.0 # Saving and loading the trained model
+
+# Data visualisation
+matplotlib == 3.11.2 # Performance graphs, threshold comparison and explanation charts
+seaborn = 0.13.2 # Statistical visualisations and heatmaps
+
+# Explainable Artificial Intelligence (XAI)
+shap == 0.54.1 # Global and individual model explanations
+lime == 0.2.0.1 # Case-to-case applicant explanations
+
+# Application interface
+gradio == 6.27.0 # Interactive CreditSense application

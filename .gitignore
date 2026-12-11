@@ -1,0 +1,41 @@
+# Python virtual environments
+.venv*/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Old files and backups
+old/
+idk/
+*.bak
+
+# Temporary files
+~$*
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Windows system files
+desktop.ini
+
+# Original starter project
+creditsense-starter-space/
+
+# Personal experiments
+experiments me/
+
+# Assignment brief
+UPDATE COM300 Assignment Brief Applied Artificial Intelligence.docx
+UPDATE COM300 Assignment Brief Applied Artificial Intelligence.pdf
