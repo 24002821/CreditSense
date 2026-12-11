@@ -94,7 +94,7 @@ print("\nClassification threshold comparison")
 print(results_df.round(3).to_string(index=False))
 
 # Save the results in a separate file so they can be used in the assignment report
-results_df.to_csv("threshold_comparison_results.csv", index=False)
+results_df.to_csv("results/threshold_comparison_results.csv", index=False)
 
 # Extract threshold results for selected gradient boosting model
 gb_results = results_df[results_df["Model"] == "Gradient Boosting"]
@@ -128,7 +128,7 @@ plt.grid(alpha=0.3)
 plt.tight_layout()
 
 # Save graph for the assignment report
-plt.savefig("threshold_performance.png", dpi=300)
+plt.savefig("visualisations/threshold_performance.png", dpi=300)
 
 # Display graph
 plt.show()

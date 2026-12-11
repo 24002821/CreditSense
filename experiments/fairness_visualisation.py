@@ -75,7 +75,7 @@ plt.tight_layout()
 
 # Save the graph as a high-resolution image for the report
 plt.savefig(
-    "fairness_demographic_comparison.png",
+    "visualisations/fairness_demographic_comparison.png",
     dpi=300,
     bbox_inches="tight"
 )

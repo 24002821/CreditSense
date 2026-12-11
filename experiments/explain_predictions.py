@@ -60,7 +60,7 @@ print("SHAP values shape:", np.asarray(shap_values).shape)
 explanation_df = pd.DataFrame({
     "Feature": feature_names,  # Names of all processed features
     "SHAP Value": np.asarray(shap_values).flatten()   # np.asarray converts SHAP results into NumPy array & flatten() converts array into single dimensional list of values
-})  # Allows each feature to be matched with its SHAP contibution 
+})  # Allows each feature to be matched with its SHAP contibution
 
 # Calculate the absolute SHAP value for each feature
 # To identify the features with the greatest influence regardless of whether they increase or decrease predicted default risk
@@ -69,9 +69,9 @@ explanation_df["Absolute SHAP Value"] = ( # Colu,mn will stoer the size of each 
 
 # Sort the features by their absolute SHAP values
 # The most influential features will appear first
-explanation_df = explanation_df.sort_values( # Sort the DF using absolute SHAP value column 
+explanation_df = explanation_df.sort_values( # Sort the DF using absolute SHAP value column
     by="Absolute SHAP Value", # Which column we want to sort
-    ascending=False) # Sort from largest value to smallest 
+    ascending=False) # Sort from largest value to smallest
 
 # Select the ten most influential features
 top_features = explanation_df.head(10).copy() # Copy() creates separate copy so it can be modified independently
@@ -82,21 +82,21 @@ top_features["Direction"] = top_features["SHAP Value"].apply(  # apply() runs a 
     if value > 0 # Positive SHAP values increase the models raw default score
     else "Decreases default risk"
     if value < 0 # Negative SHAP values decrease the models raw default score
-    else "No contribution") # If 0 then feature does not contibute 
+    else "No contribution") # If 0 then feature does not contibute
 
 # Display heading of the technical explanation so its easier to read terminal
 print("\nTop 10 features infuencing this prediction")
 
-print( # Prints technical SHAP explanation 
+print( # Prints technical SHAP explanation
     top_features[
         ["Feature", "SHAP Value", "Direction"] # Columns to display, feature shows name of processed feature, SHAP shows contibution to model & direction explains if positive or negative
     ].round(4).to_string(index=False)) # Rounds to 4 decimal places so its easier to read
 
 # Save the technical explanation for assignment evidence
-top_features.to_csv("applicant_shap_explanation.csv", index=False) # Prevents pandas from adding the DF row numbers
+top_features.to_csv("results/applicant_shap_explanation.csv", index=False) # Prevents pandas from adding the DF row numbers
 
 print("\nApplicant information") # Print heading applicants original information can be identifie
-    
+
 applicant_details = applicant.iloc[0] # Select the first row from our applicant DF - iloc[0] retrieves the applicants information as a pandas Series
 
 # LoopS through every feature and its corresponding value
@@ -168,10 +168,10 @@ if len(higher_risk_indices) > 0: # len() counts how many applicants meet our thr
 else:
     print("No higher risk applicants were identified.") # Print message if no applicants meet threshold
 
-# Check that at least one higher risk applicant is found 
+# Check that at least one higher risk applicant is found
 # Preventing errors if the model doesn't identify any applicants predicted default probability reaches threshold
 if len(higher_risk_indices) > 0:
-    print("\nHigher risk applicant SHAP explanation") # Prints heading to identify the SHAP explanation section 
+    print("\nHigher risk applicant SHAP explanation") # Prints heading to identify the SHAP explanation section
 
     # Retrieve the trained missing value handler from model pipeline
     missing_value_handler = model_pipeline.named_steps["missing_values"]  # This is the same handler used when training gradient boosting
@@ -226,7 +226,7 @@ if len(higher_risk_indices) > 0:
     # Save higher risk applicants technical explanation
     # This CSV file can be used as evidence in assignment
     higher_risk_top_features.to_csv(
-        "higher_risk_shap_explanation.csv",
+        "results/higher_risk_shap_explanation.csv",
         index=False
     )
 
@@ -289,13 +289,13 @@ if len(higher_risk_indices) > 0:  # Prevents code from running if no applicant m
         higher_risk_explanation["Feature"]
         == "num__debt_to_income_ratio",
         "SHAP Value"].iloc[0]
-    
+
     if debt_ratio_shap > 0: # Check if the debt to income ratio increased risk score
         print( # Explain the applicants existing debt relative to annual income
             f"Your existing debt represents "
             f"{debt_ratio_high * 100:.2f}% of your annual income. "
             f"This contributed towards a higher predicted risk.")
-        
+
     loan_term_shap = higher_risk_explanation.loc[ # Get SHAP contribution for requested loan term
         higher_risk_explanation["Feature"]
         == "num__loan_term_months",
@@ -317,7 +317,7 @@ summary_processed = preprocessor.transform(summary_clean) # Apply trained prepro
 summary_shap_values = explainer.shap_values(summary_processed) # Calculate SHAP values for the 200 selected applicants
 shap.summary_plot(summary_shap_values, summary_processed, feature_names=feature_names, max_display=15, show=False) # Generate a SHAP summary plot showing 15 most influential features
 plt.tight_layout() # Adjust layout so feature names are visible
-plt.savefig("shap_summary_plot.png", dpi=300, bbox_inches="tight") # Save visualisation for assignment 
+plt.savefig("visualisations/shap_summary_plot.png", dpi=300, bbox_inches="tight") # Save visualisation for assignment
 plt.show() # Display visualisation
 
 # SHAP waterfall plots - they show how individual features contribute to an applicants prediction
@@ -327,10 +327,10 @@ base_value = float(np.asarray(explainer.expected_value).reshape(-1)[0]) # Get mo
 lower_risk_explanation = shap.Explanation(values=np.asarray(shap_values).flatten(), base_values=base_value, data=applicant_processed[0], feature_names=feature_names)
 shap.plots.waterfall( lower_risk_explanation, max_display=10, show=False)
 plt.gcf().set_size_inches(16, 8) # Increase size of generated plot
-plt.savefig("shap_waterfall_lower_risk.png", dpi=300, bbox_inches="tight") # Saving the image
+plt.savefig("visualisations/shap_waterfall_lower_risk.png", dpi=300, bbox_inches="tight") # Saving the image
 plt.show() # Disalayong img
 
-# Waterfall plot for higher risk applicant 
+# Waterfall plot for higher risk applicant
 if len(higher_risk_indices) > 0:
     higher_risk_waterfall = shap.Explanation(
         values=higher_risk_shap_array,
@@ -346,5 +346,5 @@ if len(higher_risk_indices) > 0:
     plt.gcf().set_size_inches(16, 8)
     plt.subplots_adjust(left=0.35)
 
-    plt.savefig("shap_waterfall_higher_risk.png", dpi=300, bbox_inches="tight") # Saving image
+    plt.savefig("visualisations/shap_waterfall_higher_risk.png", dpi=300, bbox_inches="tight") # Saving image
     plt.show() # Displaying image

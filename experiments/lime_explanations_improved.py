@@ -35,7 +35,7 @@ for feature in categorical_features:
     lime_data[feature] = categories.cat.codes # Replace category values with their numerical codes
     categorical_indices.append(index) # Record which columns contain categorical data
 
-# Fill missing numerical values using dev data medians for LIME 
+# Fill missing numerical values using dev data medians for LIME
 for feature in numerical_features: lime_data[feature] = lime_data[feature].fillna(lime_data[feature].median())
 
 # Creating LIME explainer
@@ -77,7 +77,7 @@ for index in categorical_indices:
 
 
 # Replace any missing numerical values in selected applicant
-for feature in numerical_features: 
+for feature in numerical_features:
     lime_applicant[feature] = lime_applicant[feature].fillna(
         lime_data[feature].median())
 
@@ -99,9 +99,9 @@ print("\nTop 10 LIME feature contributions:")
 for feature, contribution in explanation.as_list(label=1):print(f"{feature}: {contribution:.4f}")
 
 # Save explanation as an HTML file & PNG imhg
-explanation.save_to_file("lime_improved_lower_risk.html")
+explanation.save_to_file("visualisations/lime_improved_lower_risk.html")
 figure = explanation.as_pyplot_figure(label=1)
-figure.savefig("lime_improved_lower_risk.png", dpi=300, bbox_inches="tight")
+figure.savefig("visualisations/lime_improved_lower_risk.png", dpi=300, bbox_inches="tight")
 
 # Selectibg same higher risk applicant used in SHAP
 higher_risk_applicant = X_dev[feature_names].iloc[[5]].copy()
@@ -137,6 +137,6 @@ for feature, contribution in higher_risk_explanation.as_list(label=1):
     print(f"{feature}: {contribution:.4f}")
 
 # Save HTML and PNG visualisations
-higher_risk_explanation.save_to_file( "lime_improved_higher_risk.html") 
+higher_risk_explanation.save_to_file( "visualisations/lime_improved_higher_risk.html")
 higher_risk_figure = higher_risk_explanation.as_pyplot_figure(label=1)
-higher_risk_figure.savefig("lime_improved_higher_risk.png", dpi=300, bbox_inches="tight")
+higher_risk_figure.savefig("visualisations/lime_improved_higher_risk.png", dpi=300, bbox_inches="tight")

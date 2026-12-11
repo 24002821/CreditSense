@@ -145,7 +145,7 @@ for configuration_name, settings in configurations.items():
 results_df = pd.DataFrame(results)
 
 # Save individual experimental results
-results_df.to_csv("lime_configuration_results.csv", index=False)
+results_df.to_csv("results/lime_configuration_results.csv", index=False)
 
 # Confirm experiment explanations completion
 print("Total explanations generated:", len(results_df))
@@ -172,7 +172,7 @@ print("\nLIME configuration summary")
 print(summary_df.round(4).to_string(index=False))
 
 # Save configuration summary
-summary_df.to_csv("lime_configuration_summary.csv", index=False)
+summary_df.to_csv("results/lime_configuration_summary.csv", index=False)
 
 # Compare LIME performance across different applicant risk groups
 risk_group_summary = results_df.groupby(
@@ -190,7 +190,7 @@ print("\nLIME performance across risk groups")
 print(risk_group_summary.round(4).to_string(index=False))
 
 # Save risk group comparison results
-risk_group_summary.to_csv("lime_risk_group_summary.csv", index=False)
+risk_group_summary.to_csv("results/lime_risk_group_summary.csv", index=False)
 
 # Compare mean fidelity across LIME configurations
 plt.figure(figsize=(9, 5))
@@ -211,7 +211,7 @@ for index, value in enumerate(summary_df["Mean_Fidelity"]):
     plt.text(index, value + 0.02, f"{value:.4f}", ha="center")
 
 plt.tight_layout()
-plt.savefig("lime_fidelity_comparison.png", dpi=300)
+plt.savefig("visualisations/lime_fidelity_comparison.png", dpi=300)
 plt.show()
 
 # Compare mean approximation error across configurations
@@ -233,7 +233,7 @@ for index, value in enumerate(summary_df["Mean_Approximation_Error"]):
     plt.text(index, value + 0.005, f"{value:.4f}", ha="center")
 
 plt.tight_layout()
-plt.savefig("lime_approximation_error_comparison.png", dpi=300)
+plt.savefig("visualisations/lime_approximation_error_comparison.png", dpi=300)
 plt.show()
 
 # Restructure risk group results for visualisation
@@ -263,7 +263,7 @@ plt.xticks(rotation=0)
 plt.legend(title="Configuration")
 
 plt.tight_layout()
-plt.savefig("lime_risk_group_comparison.png", dpi=300)
+plt.savefig("visualisations/lime_risk_group_comparison.png", dpi=300)
 plt.show()
 
 # Compare the distribution of individual fidelity scores
@@ -290,5 +290,5 @@ plt.ylim(0, 1)
 plt.grid(axis="y", alpha=0.3)
 
 plt.tight_layout()
-plt.savefig("lime_fidelity_distribution.png", dpi=300)
+plt.savefig("visualisations/lime_fidelity_distribution.png", dpi=300)
 plt.show()

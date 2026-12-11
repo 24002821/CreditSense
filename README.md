@@ -37,7 +37,7 @@ The project uses the supplied synthetic CreditSense dataset, representing 6,000 
 
 Dataset files:
 `creditsense_applications.csv`
-`creditsense_data_dictionary.csv`
+`data/creditsense_data_dictionary_ORIGINAL.csv`
 
 The target variable is `default_within_24m`
 0: Applicant didn't default within 24 months.
@@ -60,11 +60,11 @@ Logistic Regression.
 Random Forest.
 Gradient Boosting.
 
-The algorithms were evaluated using five fold stratified cross validation on the development dataset. Class weighting and different classification thresholds 
+The algorithms were evaluated using five fold stratified cross validation on the development dataset. Class weighting and different classification thresholds
 were investigated to assess their impact on predictive performance. Gradient Boosting was selected because it achieved the highest mean F1-score across the 25 evaluated model and threshold configurations.
 
 # Final model configuration
-Algorithm - Gradient Boosting 
+Algorithm - Gradient Boosting
 Number of estimators - 100
 Learning rate - 0.1
 Maximum tree depth - 3
@@ -91,7 +91,7 @@ Average precision - 0.676
 # Confusion matrix
 Outcome     PLR   PHR
 No default  567   103
-Default      74   156 
+Default      74   156
 Outcome = actual outcome from model
 PLR = predicted lower risk
 PHR = predicted higher risk
@@ -107,7 +107,7 @@ SHAP was used to investigate global model behaviour and explain individual appli
 # LIME
 LIME was implemented to provide local explanations for individual applicants using the original predictive features. Different LIME configurations were investigated through configuration comparison and stability testing.
 The selected configuration uses
-Kernel width - 1.0 
+Kernel width - 1.0
 Numerical discretisation - Enabled
 Perturbed samples - 5,000
 Explanatory features - 10
@@ -120,13 +120,13 @@ SHAP and LIME use different contribution scales.
 The application provides explanations of individual predictions using SHAP contributions. These are meant to help users understand the main factors contributing towards the predicted risk. Simulated notices and suggested next steps are provided for assessments but application doesn't implement an actual or human review serviceas it mentions that is available.
 
 # Technologies/libraries used
-Python - programming language 
-Pandas - data preparation and manipulation 
-NumPy - numerical calculations 
-SciPy - scientific and statistical calculations 
-Scikit-learn - machine learning and evaluation 
-Joblib - model persistence 
-Matplotlib - graphs and visualisations 
+Python - programming language
+Pandas - data preparation and manipulation
+NumPy - numerical calculations
+SciPy - scientific and statistical calculations
+Scikit-learn - machine learning and evaluation
+Joblib - model persistence
+Matplotlib - graphs and visualisations
 Seaborn - statistical visualisations
 SHAP - global and individual model explanations
 LIME - local applicant explanations
@@ -135,36 +135,36 @@ Gradio - interactive application interface
 # Main project files
 
 # Application files
-`app.py`- CreditSense application 
-`creditsense_model.joblib` - saved trained model and preprocessing pipeline 
-`applicant_explanations.py` - SHAP and plain english explanations 
-`lime_applicant_explanations.py` - individual LIME explanations 
-`preprocessing.py` - missing value handling and preprocessing 
-`train_model.py` - dataset preparation and splitting 
-`creditsense_applications.csv` - dataset and LIME background data preparation 
-`threshold_performance.png` - classification threshold performance graph 
+`app.py`- CreditSense application
+`creditsense_model.joblib` - saved trained model and preprocessing pipeline
+`applicant_explanations.py` - SHAP and plain english explanations
+`lime_applicant_explanations.py` - individual LIME explanations
+`preprocessing.py` - missing value handling and preprocessing
+`train_model.py` - dataset preparation and splitting
+`creditsense_applications.csv` - dataset and LIME background data preparation
+`visualisations/threshold_performance.png` - classification threshold performance graph
 `requirements.txt` - required python dependencies
 
 # Model development and evaluatio
-`explore_data.py` - data analysis 
-`logistic_regression.py` - logistic regression implementation 
-`random_forest.py`- random forest implementation 
-`gradient_boosting.py` - gradient boosting implementation 
-`compare_models.py` - algorithm comparison 
-`class_weight_comparison.py`-  class weighting comparison 
-`combined_comparion.py` - combined model and threshold comparison 
-`threshold_comparison.py` - classification threshold compariso 
-`fairness_analysis.py` - fairness assessment 
-`final_model_evaluation.py` - held out test evaluation
-`save_model.py` -  saving the selected trained model 
-`incorrect_prediction_example.py` - incorrect prediction investigation
+`experiments/explore_data.py` - data analysis
+`logistic_regression.py` - logistic regression implementation
+`random_forest.py`- random forest implementation
+`gradient_boosting.py` - gradient boosting implementation
+`experiments/compare_models.py` - algorithm comparison
+`experiments/class_weight_comparison.py`-  class weighting comparison
+`experiments/combined_comparion.py` - combined model and threshold comparison
+`experiments/threshold_comparison.py` - classification threshold compariso
+`experiments/fairness_analysis.py` - fairness assessment
+`experiments/final_model_evaluation.py` - held out test evaluation
+`save_model.py` -  saving the selected trained model
+`experiments/incorrect_prediction_example.py` - incorrect prediction investigation
 
 # Explainable AI development
-`explain_predictions.py` - SHAP investigation 
-`lime_explanations_improved.py` - improved LIME implementation 
-`lime_configuration_comparison.py` - LIME configuration investigation 
-`lime_stability_comparison.py` - LIME stability testing 
-`lime_stability_analysis.py` - analysis of LIME stability results 
+`experiments/explain_predictions.py` - SHAP investigation
+`experiments/lime_explanations_improved.py` - improved LIME implementation
+`experiments/lime_configuration_comparison.py` - LIME configuration investigation
+`experiments/lime_stability_comparison.py` - LIME stability testing
+`experiments/lime_stability_analysis.py` - analysis of LIME stability results
 
 Additional CSV, PNG and HTML files have experimental results, performance visualisations and explanation evidence. They can be reviewed for further explanations if necessary, but aren't required for the program.
 
@@ -257,9 +257,46 @@ Further validation, fairness assessment, regulatory review and monitoring would 
 Further information regarding the model and development process can be found on:
 [Model Card](MODEL_CARD.md)
 [Decisions and Assumptions](Decisions_and_Assumptions.md)
-[Data Dictionary](creditsense_data_dictionary.csv.xlsx)
+[Data Dictionary](data/data/creditsense_data_dictionary_ORIGINAL.csv.xlsx)
 [Installation Requirements](requirements.txt)
+
+# Repository organisation
+
+- `data/` - Dataset dictionaries
+- `experiments/` - Model development, evaluation and explainability experiments
+- `results/` - Experimental results and evaluation metrics
+- `visualisations/` - Generated graphs and HTML explanations
+- `tests/` - Application and explanation testing scripts
+- `evidence/` - Supporting testing evidence
+
+# Running experiments and tests
+All commands should be executed from the repository root directory
+using the configured Python environment.
+
+To launch the application:
+
+    python app.py
+
+To run the model comparison:
+
+    python -m experiments.compare_models
+
+To run the final model evaluation:
+
+    python -m experiments.final_model_evaluation
+
+To run the threshold boundary test:
+
+    python -m tests.test_threshold
+
+To test individual applicant explanations:
+
+    python -m tests.test_applicant_explanations
+
+To test individual LIME explanations:
+
+    python -m tests.test_lime_applicant_explanations
 
 # Academic purpose
 The project shows the application of machine learning, explainable artificial intelligence, model evaluation and responsible AI considerations within a simulated lending environment. CreditSense is intended for educational and demonstration purposes only. It should not be used to make actual lending decisions.
-Thank you for reading :) 
+Thank you for reading :)

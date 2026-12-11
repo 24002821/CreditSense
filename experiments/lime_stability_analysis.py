@@ -5,7 +5,7 @@
 import pandas as pd
 
 # Load results generated during the previous LIME stability experiment avoiding generating 600 individual LIME explanations again
-stability_df = pd.read_csv("lime_stability_results.csv")
+stability_df = pd.read_csv("results/lime_stability_results.csv")
 
 # Calculate performance and stability metrics for each individual applicant
 # Group results by configuration and applicant index to ensure that variation is measured across random seeds for the same applicant and configuration
@@ -76,6 +76,6 @@ print(stability_summary.round(4).to_string(index=False))
 # Save the final stability summary for documentation and evaluation
 # Retain the original numerical precision in the exported CSV file
 stability_summary.to_csv(
-    "lime_stability_summary.csv",
+    "results/lime_stability_summary.csv",
     index=False # Prevents an unnecessary index column from being exported
 )

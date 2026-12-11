@@ -176,12 +176,12 @@ print(best_results.round(3).to_string(index=False))
 
 # Save the individual fold results in a separate file
 results_df.to_csv(
-    "combined_comparison_folds.csv",
+    "results/combined_comparison_folds.csv",
     index=False
 )
 
 # Save the summary results in a separate file
 summary_df.to_csv(
-    "combined_comparison_results.csv",
+    "results/combined_comparison_results.csv",
     index=False
 )

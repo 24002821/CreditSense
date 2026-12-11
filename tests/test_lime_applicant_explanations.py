@@ -61,7 +61,7 @@ for name, applicant in test_applicants.items():
     # Generate and save individual LIME graph
     figure = generate_lime_graph(explanation)
 
-    filename = name.lower().replace(" ", "_") + "_lime_test.png"
+    filename = "visualisations/" + name.lower().replace(" ", "_") + "_lime_test.png"
     figure.savefig(filename, dpi=300, bbox_inches="tight")
 
     print(f"Graph saved: {filename}")

@@ -31,7 +31,7 @@ num_features = 10
 num_samples = 5000
 
 # Load results from previous configuration experiment
-previous_results = pd.read_csv("lime_configuration_results.csv")
+previous_results = pd.read_csv("results/lime_configuration_results.csv")
 
 # Retrieve the same 30 applicants used in configuration testing
 selected_applicants = previous_results[
@@ -149,10 +149,10 @@ stability_df = pd.DataFrame(stability_results)
 feature_df = pd.DataFrame(feature_results)
 
 # Save individual explanation results
-stability_df.to_csv("lime_stability_results.csv",index=False)
+stability_df.to_csv("results/lime_stability_results.csv",index=False)
 
 # Save individual feature contributions
-feature_df.to_csv("lime_feature_stability_results.csv",index=False)
+feature_df.to_csv("results/lime_feature_stability_results.csv",index=False)
 
 # Display experiment completion
 print("\nLIME stability testing completed.")

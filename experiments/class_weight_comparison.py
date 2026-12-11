@@ -119,4 +119,4 @@ print("\nClass weight comparison results")
 print(results_df.round(3).to_string(index=False))
 
 # Save the results in a separate file so they can be used in the assignment report 
-results_df.to_csv("class_weight_comparison_results.csv", index=False)
+results_df.to_csv("results/class_weight_comparison_results.csv", index=False)
